@@ -36,7 +36,7 @@
     border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.02)}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--motion);animation:pulse 2.6s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,205,196,.55)}70%{box-shadow:0 0 0 9px rgba(78,205,196,0)}100%{box-shadow:0 0 0 0 rgba(78,205,196,0)}}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
     border-radius:var(--r);padding:14px 14px 12px;cursor:pointer;transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,background .22s;box-shadow:var(--shadow);text-align:right;font-family:inherit}
   .stat:hover{transform:translateY(-2px);border-color:#2c3e52}
@@ -101,9 +101,12 @@
   .err{color:var(--need);font-size:13.5px;margin-top:16px;line-height:1.6}
   .spinner{width:34px;height:34px;margin:0 auto 16px;border:3px solid #22303f;border-top-color:var(--motion);border-radius:50%;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (max-width:640px){
     .wrap{padding:16px 13px 48px}
-    .stats{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
