@@ -162,23 +162,24 @@ const STATUS = {
 };
 const ORDER = ['needs_you','in_motion','waiting','done'];
 
-let accessToken=null, tokenClient=null, DATA=null, filter='all', query='';
+let accessToken=null, tokenClient=null, DATA=null, filter='all', query='', silentAttempt=false;
 
 /* ---------- auth ---------- */
 function gisReady(){ return typeof google!=='undefined' && google.accounts && google.accounts.oauth2; }
 function initAuth(silent){
+  silentAttempt = !!silent;
   if(!gisReady()){ setTimeout(()=>initAuth(silent),300); return; }
   if(!tokenClient){
     tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID, scope: SCOPES,
       callback: (resp)=>{
-        if(resp.error){ showGate('הכניסה לא הושלמה. נסה שוב.'); return; }
+        if(resp.error){ showGate(silentAttempt ? '' : 'הכניסה לא הושלמה. נסה שוב.'); return; }
         accessToken = resp.access_token;
         document.getElementById('gate').hidden = true;
         document.getElementById('app').hidden = false;
         load();
       },
-      error_callback: ()=> showGate('הכניסה לא הושלמה. נסה שוב.')
+      error_callback: ()=> showGate(silentAttempt ? '' : 'הכניסה לא הושלמה. נסה שוב.')
     });
   }
   if(silent) tokenClient.requestAccessToken({prompt:''});
